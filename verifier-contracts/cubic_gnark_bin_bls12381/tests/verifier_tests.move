@@ -3,14 +3,26 @@ module zk_aptos::CubicGnarkNativeBinBlsVerifier_tests {
     use zk_aptos::CubicGnarkNativeBinBlsVerifier;
     use std::vector;
 
-    fun proof_a_bytes(): vector<u8> { x"b93b405f3280c9c0bd8d1bbf7f16744045e551b763a946e1a17afb381923c043c8052ad6561723af516bb5e1d3e0e817" }
-    fun proof_b_bytes(): vector<u8> { x"85183b50dc0bd8e662d50292c369e53c25afd6ce0682272c3c0c6eb9706e7a420c19507c1ba3b5e34e0b5e511c08353508fdce31347691a2eacd7c2db7873156da3649c2d22643709fbadb34533dee86fd45094df99d529b334808938a7fa0d3" }
-    fun proof_c_bytes(): vector<u8> { x"adaff9352f2358cac7f10e53809f99b688eee61be3ad132e0981456b61c2ffd20be6295ed9f54785c667b911e33390f3" }
+    fun proof_a_bytes(): vector<u8> { x"ac2078d0c51a1c49862b67fdfdaa23ea6c8b31dfa049fe67f9cf20a740385052b51beb621bdf3f2ca99c8f30cbc6fc4a" }
+    fun proof_b_bytes(): vector<u8> { x"98eaae34d01fd159c672c8672c59f9b534e2f720205f20433fca458995d9b215a0b60eca51005a97f33703d64514c10b12f22f2b85a23a306155d426056f6b78dd8f843509d4f479c2e8824de37c1cea53c79b3c76160b22e6d156adaba53fda" }
+    fun proof_c_bytes(): vector<u8> { x"92f1737136c3d7e1184a3ffcd01dbcabb8194bd035eca49fa484932e101e73970f239975ebbb174bac7e60937c832ea6" }
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"2300000000000000000000000000000000000000000000000000000000000000",
     ] }
     fun invalid_public_inputs_bytes(): vector<vector<u8>> { vector[
         x"0000000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun noncanonical_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"01000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73",
+    ] }
+    fun modulus_plus_one_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"02000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73",
+    ] }
+    fun short_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"00000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun long_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"000000000000000000000000000000000000000000000000000000000000000000",
     ] }
 
     #[test]
@@ -62,5 +74,49 @@ module zk_aptos::CubicGnarkNativeBinBlsVerifier_tests {
             );
             assert!(!ok, 1);
         };
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::CubicGnarkNativeBinBlsVerifier)]
+    fun test_scalar_modulus_is_rejected() {
+        CubicGnarkNativeBinBlsVerifier::verify(
+            noncanonical_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::CubicGnarkNativeBinBlsVerifier)]
+    fun test_scalar_modulus_plus_one_is_rejected() {
+        CubicGnarkNativeBinBlsVerifier::verify(
+            modulus_plus_one_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::CubicGnarkNativeBinBlsVerifier)]
+    fun test_short_scalar_is_rejected() {
+        CubicGnarkNativeBinBlsVerifier::verify(
+            short_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::CubicGnarkNativeBinBlsVerifier)]
+    fun test_long_scalar_is_rejected() {
+        CubicGnarkNativeBinBlsVerifier::verify(
+            long_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
     }
 }

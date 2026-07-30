@@ -3,11 +3,26 @@ module zk_aptos::MultiplierBnVerifier_tests {
     use zk_aptos::MultiplierBnVerifier;
     use std::vector;
 
-    fun proof_a_bytes(): vector<u8> { x"faaa7c88b093ad609c006f27bc32916c74f622cf60b6b25eb6ae6e83d243bd2d4339c2f7958e81a8feac82b177df6ef37f354843f888aedde28ca517889db50d" }
-    fun proof_b_bytes(): vector<u8> { x"a22bde9c4e2df8d849a06d8b3c7a15537dd557dc8074b8295de4d88a87985e2124740ed44130ba8b9fcfde48e2199a1a2d8e0ecc66b6ce990fc41ca3ad77b51e6942503e369bf2987bb6f1b79ee7a449b0a710b6209f15d5d43154e3fa7724065daf28f54471b6dc40cfe70240d36d5142a7066d45ee3dae343c36ae500ba20f" }
-    fun proof_c_bytes(): vector<u8> { x"c986d84dde4eba35f54a361ce6050a97b3d3be6e1c8ea322f9a846300d17f71c921b9ef18782e095947a08488242c3717da021e05007ef5d014c9ceba628240f" }
+    fun proof_a_bytes(): vector<u8> { x"d36c3fb01f3320f667674b371081e7e6a9a781f6f5b58a04281f5323d44ecf261a12094570bb2f31d50a2725fb2ec53301247a86355960927f9371f41891870b" }
+    fun proof_b_bytes(): vector<u8> { x"e5aff1e533c09732f582fd80a59145fcc7a6a2f77b7b7772f9df8306963eea0b4286420e80edceb7cfa6936a4735aa8895d38e0806352bb06c060f88a51ed108ddf38f2e64cec3c1a047047b920a48b7b24c9e1aed6f533b066701baeeb7410653dbcc4f5b568a287dddca1333260ab88f57a63924503a2372224d3bd1f43118" }
+    fun proof_c_bytes(): vector<u8> { x"ff01a376d42471135bb76b435757ad09218a967433dcf42413bcbb704712db10963968b12e2a3d38cb2e65215253dcdb762cb846e57bc28a6abfd9a9345b7001" }
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"2100000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun invalid_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"0000000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun noncanonical_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"010000f093f5e1439170b97948e833285d588181b64550b829a031e1724e6430",
+    ] }
+    fun modulus_plus_one_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"020000f093f5e1439170b97948e833285d588181b64550b829a031e1724e6430",
+    ] }
+    fun short_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"00000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun long_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"000000000000000000000000000000000000000000000000000000000000000000",
     ] }
 
     #[test]
@@ -51,22 +66,57 @@ module zk_aptos::MultiplierBnVerifier_tests {
             );
             assert!(!ok, 1);
         } else {
-            let last_input = vector::pop_back(&mut public_inputs);
-            if (vector::is_empty(&last_input)) {
-                vector::push_back(&mut last_input, 1);
-            } else {
-                let first = *vector::borrow(&last_input, 0);
-                vector::pop_back(&mut last_input);
-                vector::push_back(&mut last_input, first + 1);
-            };
-            vector::push_back(&mut public_inputs, last_input);
             let ok = MultiplierBnVerifier::verify(
-                public_inputs,
+                invalid_public_inputs_bytes(),
                 proof_a_bytes(),
                 proof_b_bytes(),
                 proof_c_bytes(),
             );
             assert!(!ok, 1);
         };
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MultiplierBnVerifier)]
+    fun test_scalar_modulus_is_rejected() {
+        MultiplierBnVerifier::verify(
+            noncanonical_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MultiplierBnVerifier)]
+    fun test_scalar_modulus_plus_one_is_rejected() {
+        MultiplierBnVerifier::verify(
+            modulus_plus_one_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MultiplierBnVerifier)]
+    fun test_short_scalar_is_rejected() {
+        MultiplierBnVerifier::verify(
+            short_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MultiplierBnVerifier)]
+    fun test_long_scalar_is_rejected() {
+        MultiplierBnVerifier::verify(
+            long_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
     }
 }

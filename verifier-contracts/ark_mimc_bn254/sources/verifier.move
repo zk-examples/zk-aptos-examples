@@ -22,6 +22,8 @@ module zk_aptos::ArkMimcBn254Verifier {
 
     const EINVALID_PROOF: u64 = 1;
 
+    public fun vk_fingerprint(): vector<u8> { x"c553d6202bc22f59c47b95e01b8bae2f9fafa1ecaeb69e90c356b1595d703b47" }
+
     fun vk_alpha_g1_bytes(): vector<u8> { x"435094ed34976dedcbcf4b39dc10f7a1c5c058693c8ef62b7b12b52062442c129443a1abea2c5cec9dc325ae1e6fba1cf54be35d8064212a19491ba205288f17" }
     fun vk_beta_g2_bytes(): vector<u8> { x"a698531519eeff82ca9b5b7d5dcc2358d92aed2c05531d9fd74ea99cab9831256241fc2a44d8717d3005e1b756a793e0e091b519628e789217fbbde7b3fc72008f757532312df2e021b35803a0f27bac6bcf621ee6f22e92bca82d3a569b4b17a28d7c1d711e838f6dedadd35bdd35a65ef6761ff151dd45fc24516280c5bc22" }
     fun vk_gamma_g2_bytes(): vector<u8> { x"cd08e9da7202efde62b8d5d8c0454c0db62da36df3120800128ae18223193d15fabdc8f4b924b6b656564ed5e36939b86f6bddd37d66d41dfdf35c622c3dd907ae39a746e74eae9bf95106d3ca3dc6a843c22b6295b2de131ffc7e8f2900760e1bd7238615c06417dceceb6abe19ac6d8c110d1d06159cf76dc09d481c07cf04" }
@@ -124,7 +126,11 @@ module zk_aptos::ArkMimcBn254Verifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bn254G1>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bn254_g2(value: &vector<u8>): Element<Bn254G2> {
@@ -132,7 +138,11 @@ module zk_aptos::ArkMimcBn254Verifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bn254G2>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bn254_fr(value: &vector<u8>): Element<Bn254Fr> {

@@ -22,13 +22,15 @@ module zk_aptos::CubicGnarkNativeBinBlsVerifier {
 
     const EINVALID_PROOF: u64 = 1;
 
-    fun vk_alpha_g1_bytes(): vector<u8> { x"95bae8cec2ff54dd22896a28cbd03714ae862769c616473fc4aa1a6e0f32c775b01f7830d77a9943b50442c00d9f6b71" }
-    fun vk_beta_g2_bytes(): vector<u8> { x"86aef0cff6767db49ae36e67a70da81465a7373ab686bd195d180a58cd22879a4a0f1af0bed74c3261137e57a2f0e83711695a84aadd6a57d99365eb83b182a4bd8d692d36167ceeb6875cc91ff924ec28ee2f0b32407f1e40626d0deb959774" }
-    fun vk_gamma_g2_bytes(): vector<u8> { x"87b9828765badadab71aac71c112e1393983d3daa8924de8c6004f40e9233bf6cf9a410d0050f5771a0bc824ed7e8961166fd9c79e1dba3513979d14df5a485971f7faaad491b145cfde20ab59bdacc4ddaccc7064a1e15041124b0b7dd8a319" }
-    fun vk_delta_g2_bytes(): vector<u8> { x"aa9a902159bf1b741b86eeb7372a7d08cc75ff98774bf7e21101ee94856904d20ade0f8eda7cba156cd1648c23c04aee15fb2545b9abbb7db188806240ceefcd6693c594cebc72e5116de42b7e1838aad66674619732717d648713559667e459" }
+    public fun vk_fingerprint(): vector<u8> { x"0e04af9f5d4c40cab646b04e1f2d66f02cf162fef561bb0ac9358a0e755ddb05" }
+
+    fun vk_alpha_g1_bytes(): vector<u8> { x"8232b943f8e91929691e469450bbac520fbd0e365bf4ad5d40ed93513695a1ddca26e4f59e2a1b3e400ac5547e6cdc14" }
+    fun vk_beta_g2_bytes(): vector<u8> { x"b000c61539e8fa2dcca933fa51b17f0125b97648a677f891d84c07ba3d6be5f051e04380858b00fd157041f25a93f40900b765bf41100ea786647c71259bc9198957146b63d877ada8dc4010a2a711ed2a109e0597745fc3f38b87d156af22fe" }
+    fun vk_gamma_g2_bytes(): vector<u8> { x"b0109c8ec86e6fe67885ac75de828b45fa33cd59a6e233ea3e589091673a4be3673046150248bd60939d8c0c2c021d6012541eb0f6fea3352eb5eff932f203cc3defc2c194e968f563611126f7f6dcd2113779be116d8331d780ca857e3fd182" }
+    fun vk_delta_g2_bytes(): vector<u8> { x"b9bae7ac87dcad0da2508e65c9e964881d7287df7074bff33af41be6da1ae5faa8cd5f4cc4e84ce7925b004305076c5e1274273937e67e5fa0530f151969ed0edcd1939b74e6b92edacb172b05f525c1e40bc0f6d78de32b600c34402aab129f" }
     fun vk_gamma_abc_g1_bytes(): vector<vector<u8>> { vector[
-        x"b925399ab064dd9cc49b8cd4f83ebe40e1dacaf29bbb39901b0b30f65fcc0ab416f2f5028477b77a2180e36d97b3dd5d",
-        x"94cfd6ea4bdab10ea598addeb6bcf36cba14f90083cb09b5ed9ad41075e1de23edcca7994bf01cc28b023a42fc62a55d",
+        x"a8364e51e13350b4fe0ef6d3ebac31e985a88dc79138f3aad960955bf53bffb0ea5d404b2308466900161e677f47cc14",
+        x"a25ad24ab899ab2e5cab66cffad7e718e33c7ef470783114650367bd531b06448e6f0982ad760cb221e9c6d262507b74",
     ] }
 
     fun vk_alpha_g1(): Element<Bls12381G1> {
@@ -124,7 +126,11 @@ module zk_aptos::CubicGnarkNativeBinBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G1>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_g2(value: &vector<u8>): Element<Bls12381G2> {
@@ -132,7 +138,11 @@ module zk_aptos::CubicGnarkNativeBinBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G2>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_fr(value: &vector<u8>): Element<Fr> {

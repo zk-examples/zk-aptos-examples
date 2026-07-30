@@ -1,0 +1,22 @@
+{
+  "schema": "groth16-verifier-manifest-v1",
+  "generator": {
+    "name": "export-aptos-verifier-core",
+    "version": "0.4.1"
+  },
+  "protocol": "groth16",
+  "curve": "bls12381",
+  "public_inputs": 1,
+  "vk_sha256": "5b2d11e69614c74f192be60a9115bfd2a0e403b62fd3bca3d8e99fd745c233c2",
+  "circuit_sha256": null,
+  "source_format": "snarkjs-json",
+  "serialization_format": "aptos-crypto-algebra-canonical-compressed-little-endian-v1",
+  "upgrade_policy": "immutable",
+  "package": "zk_aptos",
+  "module": "MultiplierBlsVerifier",
+  "account_address": "0x0",
+  "dependencies": {
+    "framework_revision": "7f900aa660b13bb674924f279f1fd7d55e0cf79e",
+    "arkworks": "0.6"
+  }
+}

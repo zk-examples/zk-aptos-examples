@@ -1,11 +1,12 @@
 [package]
 name = "zk_aptos"
 version = "1.0.0"
+upgrade_policy = "immutable"
 
 [addresses]
 zk_aptos = "0x0"
 
 [dependencies.AptosFramework]
 git = "https://github.com/aptos-labs/aptos-core.git"
-rev = "mainnet"
+rev = "7f900aa660b13bb674924f279f1fd7d55e0cf79e"
 subdir = "aptos-move/framework/aptos-framework"

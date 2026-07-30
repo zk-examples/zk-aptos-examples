@@ -3,11 +3,26 @@ module zk_aptos::MulCircuitBlsVerifier_tests {
     use zk_aptos::MulCircuitBlsVerifier;
     use std::vector;
 
-    fun proof_a_bytes(): vector<u8> { x"8b81f87d0af11fca60f0415196099021266a33393e78810975b4e7e9ff9fb7e40dbed9d5aed14d93de10a592dc1ecefb" }
-    fun proof_b_bytes(): vector<u8> { x"88726fd4e690ced6b11e12cd0feb5466864cc01896b878706bc408e42f7775a1e00981fc04e1acf7ecaffbff4aa8bd4c0d1d6c53d186784febc37d8028f7507d9c0789a15e54e3e1a12d1d92915d73535fd391879b603b3c61f649c276584eae" }
-    fun proof_c_bytes(): vector<u8> { x"a1f5ae000dec042878355a2d9de7e9fa2915480a6a68510a293f206680234b712ab73870b2056e13dc8c4a60102df503" }
+    fun proof_a_bytes(): vector<u8> { x"9858bc38eafb248da099fa735b8fe069e87e01fa86fb9685c269a892cb65cf2990c4700a220575a398017537dbd99c57" }
+    fun proof_b_bytes(): vector<u8> { x"ac572d1d0d37e9d0dc328d86575539c06778aae873ac4c9a630714b199124a4eff2ee6c33e21d2e4fe0a7f41877c450618fe0f42d4f25c826af7df76f564092d320c6174e021813efcc63b741ac22b1321bd6fe94de10e1cf994dd40d6b7909f" }
+    fun proof_c_bytes(): vector<u8> { x"824d62e7b41de2eae787729631d4693fe4ae3842c83b1a189fc5a111f5dc45ba80a72c901f53cd9fd5619b599e17abca" }
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"0100000001000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun invalid_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"0000000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun noncanonical_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"01000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73",
+    ] }
+    fun modulus_plus_one_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"02000000fffffffffe5bfeff02a4bd5305d8a10908d83933487d9d2953a7ed73",
+    ] }
+    fun short_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"00000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun long_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"000000000000000000000000000000000000000000000000000000000000000000",
     ] }
 
     #[test]
@@ -51,22 +66,57 @@ module zk_aptos::MulCircuitBlsVerifier_tests {
             );
             assert!(!ok, 1);
         } else {
-            let last_input = vector::pop_back(&mut public_inputs);
-            if (vector::is_empty(&last_input)) {
-                vector::push_back(&mut last_input, 1);
-            } else {
-                let first = *vector::borrow(&last_input, 0);
-                vector::pop_back(&mut last_input);
-                vector::push_back(&mut last_input, first + 1);
-            };
-            vector::push_back(&mut public_inputs, last_input);
             let ok = MulCircuitBlsVerifier::verify(
-                public_inputs,
+                invalid_public_inputs_bytes(),
                 proof_a_bytes(),
                 proof_b_bytes(),
                 proof_c_bytes(),
             );
             assert!(!ok, 1);
         };
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MulCircuitBlsVerifier)]
+    fun test_scalar_modulus_is_rejected() {
+        MulCircuitBlsVerifier::verify(
+            noncanonical_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MulCircuitBlsVerifier)]
+    fun test_scalar_modulus_plus_one_is_rejected() {
+        MulCircuitBlsVerifier::verify(
+            modulus_plus_one_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MulCircuitBlsVerifier)]
+    fun test_short_scalar_is_rejected() {
+        MulCircuitBlsVerifier::verify(
+            short_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::MulCircuitBlsVerifier)]
+    fun test_long_scalar_is_rejected() {
+        MulCircuitBlsVerifier::verify(
+            long_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
     }
 }

@@ -9,6 +9,21 @@ module zk_aptos::ArkMimcBn254Verifier_tests {
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"2615248c0a010455af186e8fc226c299562d254ad30f15216aa10bed71861702",
     ] }
+    fun invalid_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"0000000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun noncanonical_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"010000f093f5e1439170b97948e833285d588181b64550b829a031e1724e6430",
+    ] }
+    fun modulus_plus_one_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"020000f093f5e1439170b97948e833285d588181b64550b829a031e1724e6430",
+    ] }
+    fun short_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"00000000000000000000000000000000000000000000000000000000000000",
+    ] }
+    fun long_public_inputs_bytes(): vector<vector<u8>> { vector[
+        x"000000000000000000000000000000000000000000000000000000000000000000",
+    ] }
 
     #[test]
     fun test_valid_proof() {
@@ -51,22 +66,57 @@ module zk_aptos::ArkMimcBn254Verifier_tests {
             );
             assert!(!ok, 1);
         } else {
-            let last_input = vector::pop_back(&mut public_inputs);
-            if (vector::is_empty(&last_input)) {
-                vector::push_back(&mut last_input, 1);
-            } else {
-                let first = *vector::borrow(&last_input, 0);
-                vector::pop_back(&mut last_input);
-                vector::push_back(&mut last_input, first + 1);
-            };
-            vector::push_back(&mut public_inputs, last_input);
             let ok = ArkMimcBn254Verifier::verify(
-                public_inputs,
+                invalid_public_inputs_bytes(),
                 proof_a_bytes(),
                 proof_b_bytes(),
                 proof_c_bytes(),
             );
             assert!(!ok, 1);
         };
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::ArkMimcBn254Verifier)]
+    fun test_scalar_modulus_is_rejected() {
+        ArkMimcBn254Verifier::verify(
+            noncanonical_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::ArkMimcBn254Verifier)]
+    fun test_scalar_modulus_plus_one_is_rejected() {
+        ArkMimcBn254Verifier::verify(
+            modulus_plus_one_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::ArkMimcBn254Verifier)]
+    fun test_short_scalar_is_rejected() {
+        ArkMimcBn254Verifier::verify(
+            short_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
+    }
+
+    #[test]
+    #[expected_failure(abort_code = 1, location = zk_aptos::ArkMimcBn254Verifier)]
+    fun test_long_scalar_is_rejected() {
+        ArkMimcBn254Verifier::verify(
+            long_public_inputs_bytes(),
+            proof_a_bytes(),
+            proof_b_bytes(),
+            proof_c_bytes(),
+        );
     }
 }

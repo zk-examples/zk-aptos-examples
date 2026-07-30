@@ -22,6 +22,8 @@ module zk_aptos::ArkMimcBlsVerifier {
 
     const EINVALID_PROOF: u64 = 1;
 
+    public fun vk_fingerprint(): vector<u8> { x"a906f1aea7d3126b601cf63ae01c452bd918c3fb4f083c7bf3ec7cdec2638f29" }
+
     fun vk_alpha_g1_bytes(): vector<u8> { x"9819f632fa8d724e351d25081ea31ccf379991ac25c90666e07103fffb042ed91c76351cd5a24041b40e26d231a5087e" }
     fun vk_beta_g2_bytes(): vector<u8> { x"871f36a996c71a89499ffe99aa7d3f94decdd2ca8b070dbb467e42d25aad918af6ec94d61b0b899c8f724b2b549d99fc1623a0e51b6cfbea220e70e7da5803c8ad1144a67f98934a6bf2881ec6407678fd52711466ad608d676c60319a299824" }
     fun vk_gamma_g2_bytes(): vector<u8> { x"96750d8445596af8d679487c7267ae9734aeac584ace191d225680a18ecff8ebae6dd6a5fd68e4414b1611164904ee120363c2b49f33a873d6cfc26249b66327a0de03e673b8139f79809e8b641586cde9943fa072ee5ed701c81b3fd426c220" }
@@ -124,7 +126,11 @@ module zk_aptos::ArkMimcBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G1>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_g2(value: &vector<u8>): Element<Bls12381G2> {
@@ -132,7 +138,11 @@ module zk_aptos::ArkMimcBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G2>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_fr(value: &vector<u8>): Element<Fr> {

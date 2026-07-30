@@ -22,13 +22,15 @@ module zk_aptos::MultiplierBlsVerifier {
 
     const EINVALID_PROOF: u64 = 1;
 
-    fun vk_alpha_g1_bytes(): vector<u8> { x"a4361d30c7a38a0175af659979dba7a28645347ccaf8ee6c7d947b15c422c4a447594be0e5faba8d94666304d5d0375d" }
-    fun vk_beta_g2_bytes(): vector<u8> { x"a3ed4d695f8d2ebaf5df6c15d9474c13570507cd18b49b96bf624c5385963f3eafa94cbe5ce23a4573f739e9d7cc326212d37a3fe1f60d0a12279a9fb24a434c1bb7db8fb889abe5a881c0f0f3c75f25c9fd62b44b6681d7f983ddf2c70bbf43" }
+    public fun vk_fingerprint(): vector<u8> { x"5b2d11e69614c74f192be60a9115bfd2a0e403b62fd3bca3d8e99fd745c233c2" }
+
+    fun vk_alpha_g1_bytes(): vector<u8> { x"8a99cd3a642d50ee6de6c5836247a73b526d61de9fae5201697c6b5e9489f113e60ca173ecef1dc4ae27dfdb8ef3ae1e" }
+    fun vk_beta_g2_bytes(): vector<u8> { x"a68c8ecaefb3e0c069b9ac81e8bfae6a028dd241f726ade04248c7dc47e88430cd101795591ab1a7f085edc94a8f95970175706d38aa4f2a7c71f3099c26b0a150efbb532569d2c5b58aeaa40d7d976a403921cd2b76fb6f7ef64698132a1c8e" }
     fun vk_gamma_g2_bytes(): vector<u8> { x"93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8" }
-    fun vk_delta_g2_bytes(): vector<u8> { x"80d230ca54a3c1c5e665c080f6a4f3d7b590cfe79a31da11a3b3018010265337d2ab877fab96d905ed1533e9836d18401538cf3f2f6795e4a884600367d7a43e357600986094ba3bdd4414aed8cea4fc7bfeb4086c269cb6c3e91f20942d161f" }
+    fun vk_delta_g2_bytes(): vector<u8> { x"911b7fb770ab2335f7e4abbc1491e8804b06cf16528b8bef663505f77c6178780569da6cced12032fbc1fc331b0fa3a1082d874a6be95dea290710514757f84fed0c92db03a70f512116d2104a42094495eaf909d7c5b0a2b82c7aae3e36eff4" }
     fun vk_gamma_abc_g1_bytes(): vector<vector<u8>> { vector[
-        x"888f6767190c60c7970ade45addfa949d9c9c3b58e3ee223db76692adbda30ca827fe9c2a5546b6a90d7f1f6065e7665",
-        x"95298037c464043eb519f3b992b1856275bfbe1d078172721004bc8d25f5a2461374f3fd45f2c72f7aa284544adabe1a",
+        x"aeb6597c9db31ec0367b3161c4353dfda014895dec0b156b64645fbfbf34f6d202b66d07a5b9421a8931f975b822380c",
+        x"8ade9ce3c3d68d8e833d9944383010f306a9f9171da49058adcf88e152320ae67e0ed470b338a6d139da06ae94465496",
     ] }
 
     fun vk_alpha_g1(): Element<Bls12381G1> {
@@ -124,7 +126,11 @@ module zk_aptos::MultiplierBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G1>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_g2(value: &vector<u8>): Element<Bls12381G2> {
@@ -132,7 +138,11 @@ module zk_aptos::MultiplierBlsVerifier {
         if (option::is_none(&point)) {
             abort EINVALID_PROOF;
         };
-        option::destroy_some(point)
+        let point = option::destroy_some(point);
+        if (eq(&point, &zero<Bls12381G2>())) {
+            abort EINVALID_PROOF;
+        };
+        point
     }
 
     fun deserialize_or_abort_bls12381_fr(value: &vector<u8>): Element<Fr> {
