@@ -2,7 +2,7 @@
   "schema": "groth16-verifier-manifest-v1",
   "generator": {
     "name": "export-aptos-verifier-core",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "protocol": "groth16",
   "curve": "bls12381",

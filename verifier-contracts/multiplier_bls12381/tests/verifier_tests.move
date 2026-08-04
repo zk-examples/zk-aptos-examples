@@ -3,9 +3,9 @@ module zk_aptos::MultiplierBlsVerifier_tests {
     use zk_aptos::MultiplierBlsVerifier;
     use std::vector;
 
-    fun proof_a_bytes(): vector<u8> { x"80c284e255d2adf4368f05cc1026c3a10887516d30828d59811c17583fda6a687677eadcf4f71fd880d55f2ad88841bf" }
-    fun proof_b_bytes(): vector<u8> { x"8494bac7ff2235aab55959851a4f321aed4244ef24f2efa89a65caad7e5051c04d726d53c1c490a1f1e35d4c2d8e20691016abc8c44a3731e3318c9e81bd3380c57265ca15fd837ac217987d654822c24918e30ba1af9dbe332c26abadf52f58" }
-    fun proof_c_bytes(): vector<u8> { x"b4ccad7e256df6a5230ea0b76c790edc2d71e0221736f3d9884b5914c598a8799e65f74dfb891378d097b933df4369d0" }
+    fun proof_a_bytes(): vector<u8> { x"866e1e24c2509c7459cdac3bea7026e68aae8363d992054e5dc30cb3431b8ab6d9293809eb481118cbf5738da7254788" }
+    fun proof_b_bytes(): vector<u8> { x"b5d1098632724a3ccba20b622f2fa9f79aa55a385dfb3f2e8e22d2e4f777bbf7467f815b0e1b1310bf8488fea88956e316055d53d3ac3a9147c56e9c28ac5134a724c6b91484ff97c1c2e03a93b09644df22fbac0e58e99e3ed0c93865e141c2" }
+    fun proof_c_bytes(): vector<u8> { x"8e65579cd7fd379729ad9cb9db017a62be22177283ebd9a18fc8dec0256cc6e5df3ca3a331cb24a9f3383cba707e362d" }
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"2100000000000000000000000000000000000000000000000000000000000000",
     ] }

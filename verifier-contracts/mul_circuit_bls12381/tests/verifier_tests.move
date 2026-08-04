@@ -3,9 +3,9 @@ module zk_aptos::MulCircuitBlsVerifier_tests {
     use zk_aptos::MulCircuitBlsVerifier;
     use std::vector;
 
-    fun proof_a_bytes(): vector<u8> { x"9858bc38eafb248da099fa735b8fe069e87e01fa86fb9685c269a892cb65cf2990c4700a220575a398017537dbd99c57" }
-    fun proof_b_bytes(): vector<u8> { x"ac572d1d0d37e9d0dc328d86575539c06778aae873ac4c9a630714b199124a4eff2ee6c33e21d2e4fe0a7f41877c450618fe0f42d4f25c826af7df76f564092d320c6174e021813efcc63b741ac22b1321bd6fe94de10e1cf994dd40d6b7909f" }
-    fun proof_c_bytes(): vector<u8> { x"824d62e7b41de2eae787729631d4693fe4ae3842c83b1a189fc5a111f5dc45ba80a72c901f53cd9fd5619b599e17abca" }
+    fun proof_a_bytes(): vector<u8> { x"b8bc81b919eeb163b022bf593c365e4ef67cd0e71bfddc02dfc775933b8d15b0c7f65bda816755977d54adba9ed1870a" }
+    fun proof_b_bytes(): vector<u8> { x"99ae334edc516770fa8a40fbc1d9ed13e44697f22ce806852b6aeec8d8320783b6a95458024189b829336731ef08c3e00f8682d1cd1c114313664352a813ff16ec74228394441c5bdf1259ac42b26ca7a833938de79cb264785b676b154dc508" }
+    fun proof_c_bytes(): vector<u8> { x"85ea24dbf336c34c2001cea3ae16a0f4d88908e862710cfc9e4b7f89478dc39da909428527e94a63289507063cb81311" }
     fun public_inputs_bytes(): vector<vector<u8>> { vector[
         x"0100000001000000000000000000000000000000000000000000000000000000",
     ] }

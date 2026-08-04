@@ -2,12 +2,12 @@
   "schema": "groth16-verifier-manifest-v1",
   "generator": {
     "name": "export-aptos-verifier-core",
-    "version": "0.4.1"
+    "version": "0.4.2"
   },
   "protocol": "groth16",
   "curve": "bls12381",
   "public_inputs": 1,
-  "vk_sha256": "12082f2a55862ce4c731ac52cbc01da78464e37aee713fb33642fa739258217c",
+  "vk_sha256": "dcc21c0e0368fc204f14de63e04463f5ea6e2d66a7d1cb109463738f8709cc2c",
   "circuit_sha256": null,
   "source_format": "snarkjs-json",
   "serialization_format": "aptos-crypto-algebra-canonical-compressed-little-endian-v1",
