@@ -276,9 +276,9 @@ dependencies = [
 
 [[package]]
 name = "ark-snarkjs"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d09d1e208787195c1ef5032b75b859175f1547f3e5066b286c0e110726b5873"
+checksum = "e4dfce570eb2319c47f74edaffec93f9ea8da210f473a32f42e96c7c5edb56ba"
 dependencies = [
  "ark-bls12-381",
  "ark-bn254",
