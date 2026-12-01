@@ -14,7 +14,7 @@ For more details, see:
 Install the generator and the Aptos CLI:
 
 ```sh
-cargo install export-aptos-verifier --version 0.5.1 --locked
+cargo install export-aptos-verifier --locked
 aptos --version
 export-aptos-verifier --help
 ```
