@@ -23,6 +23,8 @@ export-aptos-verifier --help
 
 Run all commands from the `zk-aptos-examples` directory unless a step explicitly changes directories.
 
+The regeneration commands write to `.tmp/generated` so you can test the current generator alongside the checked-in packages.
+
 The usual workflow is:
 
 1. Generate or refresh proof artifacts for the circuit.
@@ -69,9 +71,9 @@ cd ../../..
 #### Step 3 - Export and test the BN254 Aptos verifier
 
 ```sh
-export-aptos-verifier --vk circuits/Multiplier/verification_key_bn.json --proof circuits/Multiplier/proof_bn.json --public circuits/Multiplier/public.json --out verifier-contracts/multiplier_bn254 --package-name zk_aptos --module-name MultiplierBnVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/Multiplier/verification_key_bn.json --proof circuits/Multiplier/proof_bn.json --public circuits/Multiplier/public.json --out .tmp/generated/multiplier_bn254 --package-name zk_aptos --module-name MultiplierBnVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/multiplier_bn254
+aptos move test --package-dir .tmp/generated/multiplier_bn254 --output-dir .tmp/aptos-build/multiplier_bn254
 ```
 
 #### Step 4 - Compile BLS12-381
@@ -107,9 +109,9 @@ cd ../../..
 #### Step 6 - Export and test the BLS12-381 Aptos verifier
 
 ```sh
-export-aptos-verifier --vk circuits/Multiplier/verification_key_bls.json --proof circuits/Multiplier/proof_bls.json --public circuits/Multiplier/public_bls.json --out verifier-contracts/multiplier_bls12381 --package-name zk_aptos --module-name MultiplierBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/Multiplier/verification_key_bls.json --proof circuits/Multiplier/proof_bls.json --public circuits/Multiplier/public_bls.json --out .tmp/generated/multiplier_bls12381 --package-name zk_aptos --module-name MultiplierBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/multiplier_bls12381
+aptos move test --package-dir .tmp/generated/multiplier_bls12381 --output-dir .tmp/aptos-build/multiplier_bls12381
 ```
 
 ## Gnark
@@ -135,25 +137,25 @@ cd ../..
 #### Step 2 - Export and test from snarkjs-compatible JSON
 
 ```sh
-export-aptos-verifier --vk circuits/cubic-gnark/verification_key.json --proof circuits/cubic-gnark/proof.json --out verifier-contracts/cubic_gnark_bls12381 --package-name zk_aptos --module-name CubicGnarkBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/cubic-gnark/verification_key.json --proof circuits/cubic-gnark/proof.json --out .tmp/generated/cubic_gnark_bls12381 --package-name zk_aptos --module-name CubicGnarkBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/cubic_gnark_bls12381
+aptos move test --package-dir .tmp/generated/cubic_gnark_bls12381 --output-dir .tmp/aptos-build/cubic_gnark_bls12381
 ```
 
 #### Step 3 - Export and test from native Gnark JSON
 
 ```sh
-export-aptos-verifier --vk circuits/cubic-gnark/verification_key_gnark.json --proof circuits/cubic-gnark/proof_gnark.json --public circuits/cubic-gnark/public.json --out verifier-contracts/cubic_gnark_native_json_bls12381 --package-name zk_aptos --module-name CubicGnarkNativeJsonBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/cubic-gnark/verification_key_gnark.json --proof circuits/cubic-gnark/proof_gnark.json --public circuits/cubic-gnark/public.json --out .tmp/generated/cubic_gnark_native_json_bls12381 --package-name zk_aptos --module-name CubicGnarkNativeJsonBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/cubic_gnark_native_json_bls12381
+aptos move test --package-dir .tmp/generated/cubic_gnark_native_json_bls12381 --output-dir .tmp/aptos-build/cubic_gnark_native_json_bls12381
 ```
 
 #### Step 4 - Export and test from native Gnark binary
 
 ```sh
-export-aptos-verifier --vk circuits/cubic-gnark/verification_key.bin --proof circuits/cubic-gnark/proof.bin --public circuits/cubic-gnark/public.json --out verifier-contracts/cubic_gnark_bin_bls12381 --package-name zk_aptos --module-name CubicGnarkNativeBinBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/cubic-gnark/verification_key.bin --proof circuits/cubic-gnark/proof.bin --public circuits/cubic-gnark/public.json --out .tmp/generated/cubic_gnark_bin_bls12381 --package-name zk_aptos --module-name CubicGnarkNativeBinBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/cubic_gnark_bin_bls12381
+aptos move test --package-dir .tmp/generated/cubic_gnark_bin_bls12381 --output-dir .tmp/aptos-build/cubic_gnark_bin_bls12381
 ```
 
 ## Arkworks
@@ -176,17 +178,17 @@ cd ../..
 #### Step 2 - Export and test the BN254 Aptos verifier
 
 ```sh
-export-aptos-verifier --bundle circuits/ark-mimc/artifacts/bn254/groth16_artifacts.json --out verifier-contracts/ark_mimc_bn254 --package-name zk_aptos --module-name ArkMimcBn254Verifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --bundle circuits/ark-mimc/artifacts/bn254/groth16_artifacts.json --out .tmp/generated/ark_mimc_bn254 --package-name zk_aptos --module-name ArkMimcBn254Verifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/ark_mimc_bn254
+aptos move test --package-dir .tmp/generated/ark_mimc_bn254 --output-dir .tmp/aptos-build/ark_mimc_bn254
 ```
 
 #### Step 3 - Export and test the BLS12-381 Aptos verifier
 
 ```sh
-export-aptos-verifier --bundle circuits/ark-mimc/artifacts/bls12_381/groth16_artifacts.json --out verifier-contracts/ark_mimc_bls12381 --package-name zk_aptos --module-name ArkMimcBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --bundle circuits/ark-mimc/artifacts/bls12_381/groth16_artifacts.json --out .tmp/generated/ark_mimc_bls12381 --package-name zk_aptos --module-name ArkMimcBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/ark_mimc_bls12381
+aptos move test --package-dir .tmp/generated/ark_mimc_bls12381 --output-dir .tmp/aptos-build/ark_mimc_bls12381
 ```
 
 ### MulCircuit
@@ -204,9 +206,9 @@ cd ../..
 #### Step 2 - Export and test the Aptos verifier
 
 ```sh
-export-aptos-verifier --vk circuits/MulCircuit/artifacts/bls12_381/verification_key.json --proof circuits/MulCircuit/artifacts/bls12_381/proof.json --out verifier-contracts/mul_circuit_bls12381 --package-name zk_aptos --module-name MulCircuitBlsVerifier --account-address 0x0 --force --run-aptos-test
+export-aptos-verifier --vk circuits/MulCircuit/artifacts/bls12_381/verification_key.json --proof circuits/MulCircuit/artifacts/bls12_381/proof.json --out .tmp/generated/mul_circuit_bls12381 --package-name zk_aptos --module-name MulCircuitBlsVerifier --account-address 0x0 --force --run-aptos-test
 
-aptos move test --package-dir verifier-contracts/mul_circuit_bls12381
+aptos move test --package-dir .tmp/generated/mul_circuit_bls12381 --output-dir .tmp/aptos-build/mul_circuit_bls12381
 ```
 
 ## Proof data helpers
